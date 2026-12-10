@@ -54,6 +54,7 @@ li.taken .n{color:var(--mute)}
 .take:hover{background:var(--red);color:#fff}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px 6px 12px;border-radius:12px;background:var(--bg);font-weight:700;font-size:14px;white-space:nowrap;border:0}
 .pill.mine{outline:2px solid currentColor}
+.pill.lock{cursor:default;opacity:.85}
 .pill .x{font-weight:400;opacity:.7;margin-left:2px}
 .del{width:36px;height:44px;border:0;background:none;color:var(--mute);font-size:20px;flex:none}
 .empty{padding:16px;color:var(--mute)}
@@ -120,7 +121,8 @@ function renderTabs(){$("tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab"
 function row(it){
   const taken=!!it.par,mine=taken&&it.par===me;let right;
   if(asking===it.id)right=`<span class="ask"><button class="yes" data-act="del" data-id="${esc(it.id)}">Supprimer</button><button data-act="cancel">Annuler</button></span>`;
-  else if(taken)right=`<button class="pill${mine?" mine":""}" style="color:${col(it.par)}" data-act="free" data-id="${esc(it.id)}" title="Retirer ce choix"><span class="dot" style="background:${col(it.par)}"></span>${esc(it.par)}<span class="x" aria-label="retirer">✕</span></button>`;
+  else if(mine)right=`<button class="pill mine" style="color:${col(it.par)}" data-act="free" data-id="${esc(it.id)}" title="Annuler mon choix"><span class="dot" style="background:${col(it.par)}"></span>${esc(it.par)}<span class="x" aria-label="annuler">✕</span></button>`;
+  else if(taken)right=`<span class="pill lock" style="color:${col(it.par)}" title="Déjà pris"><span class="dot" style="background:${col(it.par)}"></span>Pris par ${esc(it.par)}</span>`;
   else right=`<button class="take" data-act="take" data-id="${esc(it.id)}">Je prends</button><button class="del" data-act="ask" data-id="${esc(it.id)}" aria-label="Supprimer ${esc(it.nom)}">×</button>`;
   return `<li class="${taken?"taken":""}"><span class="n">${esc(it.nom)}</span>${right}</li>`;
 }
@@ -168,7 +170,8 @@ document.addEventListener("click",async e=>{
     const m=await send({action:"take",id:it.id,par:me});
     if(m.startsWith("deja:"))toast(`Trop tard, déjà pris par ${m.slice(5)}`);
   }else if(act==="free"){
-    it.par=null;render();toast(`${it.nom} est de nouveau libre`);send({action:"free",id:it.id});
+    if(it.par!==me){toast(`Déjà pris par ${it.par}`);return}
+    it.par=null;render();toast(`${it.nom} est de nouveau libre`);send({action:"free",id:it.id,par:me});
   }else if(act==="ask"){asking=it.id;render()}
   else if(act==="del"){
     asking=null;items=items.filter(i=>i.id!==it.id);render();toast(`${it.nom} supprimé`);send({action:"del",id:it.id});
