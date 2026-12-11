@@ -1,4 +1,4 @@
-// Devanture : le site de votre commerce, fait par vous.
+// Vitrino : le site de votre commerce, fait par vous.
 const express = require('express');
 const crypto = require('crypto');
 const path = require('path');
@@ -6,7 +6,7 @@ const { q, migrate, pool } = require('./db');
 const TEMPLATES = require('./templates');
 const { renderSite, renderNotFound } = require('./render');
 
-const APP_NAME = process.env.APP_NAME || 'Devanture';
+const APP_NAME = process.env.APP_NAME || 'Vitrino';
 const PRICE = process.env.PRICE_LABEL || '29,99 € / mois';
 const SECRET = process.env.SESSION_SECRET || 'dev-secret-a-changer';
 if (!process.env.SESSION_SECRET && process.env.NODE_ENV === 'production') {

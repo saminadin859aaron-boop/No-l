@@ -1,4 +1,4 @@
-# Devanture
+# Vitrino
 
 Le site de votre commerce, fait par vous, depuis votre téléphone. Premier métier : boulangerie. Deuxième : artisan / bricolage.
 
@@ -25,9 +25,9 @@ Le site de votre commerce, fait par vous, depuis votre téléphone. Premier mét
 Il faut Node 20+ et PostgreSQL.
 
 ```bash
-cd devanture
+cd vitrino
 npm install
-DATABASE_URL=postgres://utilisateur:motdepasse@localhost:5432/devanture npm start
+DATABASE_URL=postgres://utilisateur:motdepasse@localhost:5432/vitrino npm start
 # puis ouvrir http://localhost:3000
 npm test   # tests automatiques (même DATABASE_URL)
 ```
