@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boulangerie démo</title>
+<meta name="claude:search" content="Site vitrine de démonstration pour une boulangerie de quartier, pensé pour le téléphone. Les clients voient les offres du moment, les produits avec photo et peuvent précommander une bûche de Noël. Un espace boulanger permet d'importer ses photos, de changer les prix et de créer des promotions ou des précommandes. Bandeau brun croûte, doré blé et rouge Noël.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+<style>
+/* VOICE everyday, chaleureux, une boutique de quartier en hiver
+   IDEA la vitrine et l'ardoise de la boulangerie : ce qui sort du four, l'offre du jour écrite à la main
+   PICTURE une vitrine illustrée de pains et viennoiseries sous un auvent, puis chaque produit en grande carte photo
+   COLOUR brun croûte en bandes pleines, blanc farine, doré blé en appui, rouge Noël pour les offres
+   TYPE Young Serif pour les titres, Nunito Sans pour le texte
+   LAYOUT laptop : titre et horaires en haut, vitrine pleine largeur dessous ; téléphone : titre, vitrine, offres */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17100b);--ink:light-dark(#2b1709,#f6ece2);--mute:light-dark(#6e5646,#c3ad9c);
+--crust:light-dark(#6b3412,#3a1c09);--crustInk:#fff6ea;--wheat:light-dark(#e8b34a,#e2a93a);--soft:light-dark(#fbf1e2,#241810);
+--red:light-dark(#c8102e,#ff5a6e);--line:light-dark(#ecdcc8,#3a2a1e);--card:light-dark(#fff,#1f150e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:21px}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:var(--crust);color:var(--crustInk);padding:10px max(5vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top b{font-family:"Young Serif",serif;font-weight:400;font-size:20px;margin-right:auto}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:inherit;text-decoration:none;padding:8px 10px;border-radius:8px}
+.top nav a:hover{background:#ffffff1f}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:0;font-weight:800}
+.b1{background:var(--red);color:#fff}
+.b2{background:var(--wheat);color:#2b1709}
+.b3{background:transparent;border:2px solid currentColor}
+.hero{background:var(--crust);color:var(--crustInk);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero p{max-width:34em;margin:12px 0 0;color:#f3dcc4}
+.hours{background:#00000033;border-radius:14px;padding:14px 18px;font-size:15px}
+.hours div{display:flex;justify-content:space-between;gap:12px}
+.hours span:last-child{white-space:nowrap}
+.scene{margin-top:26px;height:clamp(200px,30vw,330px);display:block;width:100%}
+.offers{background:var(--soft)}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.offer{background:var(--card);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:120px minmax(0,1fr);border:1px solid var(--line)}
+.offer .ph{background:var(--wheat)}
+.offer .ph img,.offer .ph svg{width:100%;height:100%;object-fit:cover}
+.offer .tx{padding:16px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--red);color:#fff;margin-bottom:8px}
+.tag.pre{background:var(--crust);color:var(--crustInk)}
+.price{font-weight:800;font-size:20px;white-space:nowrap}
+.old{text-decoration:line-through;color:var(--mute);font-weight:400;font-size:15px;margin-left:6px}
+.until{font-size:14px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chip{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chip[aria-pressed=true]{background:var(--crust);color:var(--crustInk);border-color:var(--crust)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:4/3;background:var(--soft);position:relative}
+.prod .ph img,.prod .ph svg{width:100%;height:100%;object-fit:cover}
+.prod .ph .tag{position:absolute;left:10px;top:10px}
+.prod .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px}
+.prod p{margin:0;color:var(--mute);font-size:15px}
+.pre{background:var(--crust);color:var(--crustInk)}
+.pre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.pre p{color:#f3dcc4}
+form.card{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;font-weight:400}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ok{background:var(--soft);border-radius:12px;padding:14px;font-weight:700}
+.infos .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.infos p{margin:6px 0 0}
+footer{background:var(--crust);color:#f3dcc4;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo{font-size:14px;color:var(--mute);margin-top:10px}
+.admin{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+.admin.on{display:block}
+.ahead{position:sticky;top:0;background:var(--wheat);color:#2b1709;padding:10px max(5vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;z-index:2}
+.ahead b{font-family:"Young Serif",serif;font-weight:400;font-size:20px;margin-right:auto}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px;background:var(--card)}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.item .ph{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.item .ph img,.item .ph svg{width:100%;height:100%;object-fit:cover}
+.item small{color:var(--mute);display:block}
+.mini{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.drop{border:2px dashed var(--wheat);border-radius:14px;padding:14px;text-align:center;display:grid;gap:8px;place-items:center;cursor:pointer}
+.drop img{max-height:140px;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.orders td,.orders th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px}
+.orders table{width:100%;border-collapse:collapse}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.steam{animation:none!important}}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-26px)}}
+.steam{animation:rise 3.2s ease-in-out infinite}
+@media(max-width:820px){.hero .wrap,.pre .wrap,.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top nav{display:none}.two{grid-template-columns:minmax(0,1fr)}.offer{grid-template-columns:96px minmax(0,1fr)}.orders thead{display:none}.orders tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.orders td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b id="tName">Boulangerie du Fournil</b>
+  <nav><a href="#offres">Offres</a><a href="#produits">Produits</a><a href="#precommande">Précommander</a><a href="#infos">Infos</a></nav>
+  <button class="btn b2" id="openAdmin" type="button">Espace boulanger</button>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1 id="hName">Boulangerie du Fournil</h1>
+      <p id="hSlogan">Pain au levain, viennoiseries pur beurre et bûches maison. Tout est fait ici, chaque matin.</p>
+    </div>
+    <div class="hours" aria-label="Horaires">
+      <div><span>Mardi au samedi</span><span>6 h 30 – 19 h 30</span></div>
+      <div><span>Dimanche</span><span>7 h – 13 h</span></div>
+      <div><span>Lundi</span><span>Fermé</span></div>
+    </div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</section>
+
+<section class="band offers" id="offres">
+  <div class="wrap">
+    <h2>Les offres du moment</h2>
+    <div class="ogrid" id="offerList"></div>
+  </div>
+</section>
+
+<section class="band" id="produits">
+  <div class="wrap">
+    <h2>Nos produits</h2>
+    <div class="chips" id="cats"></div>
+    <div class="pgrid" id="prodList"></div>
+  </div>
+</section>
+
+<section class="band pre" id="precommande">
+  <div class="wrap">
+    <div>
+      <h2>Précommandez, on vous la met de côté</h2>
+      <p>Bûches, galettes, grosses commandes de pain pour une fête : réservez en ligne et passez la chercher à l'heure qui vous arrange. Vous payez en boutique.</p>
+    </div>
+    <form class="card" id="preForm">
+      <label>Produit<select id="fProd" required></select></label>
+      <div class="two">
+        <label>Quantité<input id="fQty" type="number" min="1" max="50" value="1" required></label>
+        <label>Jour de retrait<input id="fDay" type="date" required></label>
+      </div>
+      <div class="two">
+        <label>Votre prénom<input id="fName" autocomplete="given-name" required></label>
+        <label>Téléphone<input id="fTel" type="tel" autocomplete="tel" required></label>
+      </div>
+      <button class="btn b1" type="submit">Réserver</button>
+      <div id="fOk" class="ok" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section class="band infos" id="infos">
+  <div class="wrap">
+    <div><h3>Adresse</h3><p>12 rue du Marché<br>Votre ville</p></div>
+    <div><h3>Téléphone</h3><p>01 23 45 67 89</p></div>
+    <div><h3>Sur place</h3><p>Carte bancaire acceptée dès 1 €. Pain tranché sur demande.</p></div>
+  </div>
+  <p class="wrap demo">Site de démonstration : la boutique, l'adresse, les prix et les produits sont des exemples.</p>
+</section>
+
+<footer class="band"><div class="wrap"><span id="fName2">Boulangerie du Fournil</span><span>Fait maison, chaque matin</span></div></footer>
+
+<div class="admin" id="admin" role="dialog" aria-modal="true" aria-label="Espace boulanger">
+  <div class="ahead"><b>Espace boulanger</b><button class="btn b3" id="resetDemo" type="button">Remettre la démo à zéro</button><button class="btn b1" id="closeAdmin" type="button">Voir mon site</button></div>
+  <div class="band"><div class="wrap agrid">
+    <div style="display:grid;gap:24px">
+      <form class="panel" id="shopForm">
+        <h3>Ma boutique</h3>
+        <label>Nom<input id="sName" required maxlength="40"></label>
+        <label>Phrase d'accueil<textarea id="sSlogan" rows="2" maxlength="160"></textarea></label>
+        <button class="btn b2" type="submit">Enregistrer</button>
+      </form>
+      <form class="panel" id="prodForm">
+        <h3 id="pfTitle">Ajouter un produit</h3>
+        <label class="drop" for="pImg"><span id="dropTxt">Touchez ici pour importer une photo</span><img id="pPrev" alt="" hidden></label>
+        <input id="pImg" type="file" accept="image/*" hidden>
+        <label>Nom du produit<input id="pName" required maxlength="40"></label>
+        <div class="two">
+          <label>Prix (€)<input id="pPrice" type="number" step="0.05" min="0" required></label>
+          <label>Rayon<select id="pCat"></select></label>
+        </div>
+        <label>Description courte<input id="pDesc" maxlength="90"></label>
+        <div class="two"><button class="btn b1" type="submit">Enregistrer le produit</button><button class="btn b3" type="button" id="pCancel" hidden>Annuler</button></div>
+      </form>
+      <form class="panel" id="offForm">
+        <h3>Créer une offre</h3>
+        <label>Type<select id="oType"><option value="promo">Promotion</option><option value="pre">Précommande</option></select></label>
+        <label>Produit concerné<select id="oProd"></select></label>
+        <label>Titre de l'offre<input id="oTitle" required maxlength="50" placeholder="Ex. 3 croissants achetés, le 4e offert"></label>
+        <div class="two">
+          <label>Prix de l'offre (€)<input id="oPrice" type="number" step="0.05" min="0" required></label>
+          <label>Jusqu'au<input id="oUntil" type="date" required></label>
+        </div>
+        <button class="btn b1" type="submit">Publier l'offre</button>
+      </form>
+    </div>
+    <div style="display:grid;gap:24px">
+      <div class="panel"><h3>Précommandes reçues</h3><div class="orders" id="orders"></div></div>
+      <div class="panel"><h3>Offres en ligne</h3><div class="list" id="aOffers"></div></div>
+      <div class="panel"><h3>Mes produits</h3><div class="list" id="aProds"></div></div>
+    </div>
+  </div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='boulangerie-demo-v1';
+const CATS=['Pains','Viennoiseries','Pâtisseries','Fêtes'];
+const BG={baguette:'#f3d9a8',croissant:'#f7e3b5',campagne:'#e9cfa4',eclair:'#f4dcc0',tarte:'#f9e1c4',buche:'#e8d2c0'};
+const ART={
+baguette:`<g transform="rotate(-18 200 150)"><rect x="40" y="120" width="320" height="64" rx="32" fill="#c27a2c"/><rect x="40" y="120" width="320" height="30" rx="15" fill="#d9963f"/>${[90,150,210,270].map(x=>`<path d="M${x} 136q20 8 34 22" stroke="#f6d79c" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>`,
+croissant:`<ellipse cx="200" cy="225" rx="140" ry="18" fill="#00000018"/><path d="M70 190Q90 95 200 92Q310 95 330 190Q300 165 270 170Q240 118 200 118Q160 118 130 170Q100 165 70 190Z" fill="#c9792a"/><path d="M130 170Q160 118 200 118Q240 118 270 170Q235 150 200 150Q165 150 130 170Z" fill="#e3a14d"/>${[150,200,250].map(x=>`<path d="M${x} 104q-6 30 0 56" stroke="#9c5718" stroke-width="5" fill="none"/>`).join('')}`,
+campagne:`<ellipse cx="200" cy="230" rx="150" ry="20" fill="#00000018"/><ellipse cx="200" cy="160" rx="140" ry="80" fill="#a8622a"/><ellipse cx="200" cy="145" rx="128" ry="58" fill="#c47f3c"/><path d="M130 130q70 40 140 0M150 100q50 70 100 80" stroke="#efd2a0" stroke-width="10" fill="none" stroke-linecap="round"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${130+i*20}" cy="${112+(i%3)*14}" r="3" fill="#fff8" />`).join('')}`,
+eclair:`<ellipse cx="200" cy="215" rx="150" ry="14" fill="#00000018"/><rect x="55" y="130" width="290" height="78" rx="39" fill="#d9a05b"/><rect x="58" y="122" width="284" height="44" rx="22" fill="#4a230f"/><path d="M90 135h220" stroke="#7a4426" stroke-width="6" stroke-linecap="round"/>`,
+tarte:`<ellipse cx="200" cy="232" rx="150" ry="18" fill="#00000018"/><ellipse cx="200" cy="160" rx="150" ry="70" fill="#c98a42"/><ellipse cx="200" cy="152" rx="128" ry="56" fill="#f2c35a"/>${[[150,140],[200,130],[250,142],[170,170],[230,170],[200,158],[120,158],[280,160]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="12" fill="#e57b25"/><ellipse cx="${x-4}" cy="${y-3}" rx="10" ry="4" fill="#f6a65a"/>`).join('')}`,
+buche:`<ellipse cx="200" cy="232" rx="160" ry="16" fill="#00000018"/><rect x="50" y="120" width="280" height="100" rx="20" fill="#5a2c14"/><path d="M60 140q60 -10 120 6t140 -4M60 175q80 10 150 -2t110 6M60 205q70 -6 130 2t130 -4" stroke="#3b1a09" stroke-width="5" fill="none"/><ellipse cx="330" cy="170" rx="36" ry="50" fill="#7a3f1f"/><ellipse cx="330" cy="170" rx="24" ry="36" fill="#f2e1c8"/><ellipse cx="330" cy="170" rx="12" ry="18" fill="#7a3f1f"/><path d="M120 120q20 -26 44 -4q20 -22 40 4" fill="#2f7d3a"/><circle cx="164" cy="112" r="9" fill="#c8102e"/><circle cx="178" cy="118" r="8" fill="#c8102e"/>`
+};
+const art=a=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img"><rect width="400" height="300" fill="${BG[a]||'#f3d9a8'}"/>${ART[a]||ART.campagne}</svg>`;
+const DEF={
+ shop:{name:'Boulangerie du Fournil',slogan:"Pain au levain, viennoiseries pur beurre et bûches maison. Tout est fait ici, chaque matin."},
+ prods:[
+  {id:'p1',name:'Baguette tradition',cat:'Pains',price:1.30,desc:'Farine Label Rouge, pétrie le matin',art:'baguette'},
+  {id:'p2',name:'Pain de campagne',cat:'Pains',price:3.60,desc:'Levain naturel, 500 g',art:'campagne'},
+  {id:'p3',name:'Croissant pur beurre',cat:'Viennoiseries',price:1.25,desc:'Feuilleté maison, beurre AOP',art:'croissant'},
+  {id:'p4',name:'Éclair au chocolat',cat:'Pâtisseries',price:3.20,desc:'Crème pâtissière chocolat noir',art:'eclair'},
+  {id:'p5',name:'Tarte aux abricots',cat:'Pâtisseries',price:18.00,desc:'6 parts, pâte sablée',art:'tarte'},
+  {id:'p6',name:'Bûche chocolat praliné',cat:'Fêtes',price:32.00,desc:'6 à 8 parts, croustillant feuilletine',art:'buche'}
+ ],
+ offers:[
+  {id:'o1',type:'pre',prod:'p6',title:'Bûche de Noël à réserver',price:29.00,until:'2026-12-22'},
+  {id:'o2',type:'promo',prod:'p3',title:'4 croissants pour le prix de 3',price:3.75,until:'2026-12-31'},
+  {id:'o3',type:'promo',prod:'p2',title:'Pain de campagne + baguette',price:4.20,until:'2026-12-20'}
+ ],
+ orders:[{prod:'p6',qty:1,day:'2026-12-24',name:'Camille',tel:'06 12 34 56 78'}]
+};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.prods)S=JSON.parse(JSON.stringify(DEF));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("Photo gardée pour cette visite seulement (mémoire pleine)");return false}};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const dfr=d=>{if(!d)return'';const[y,m,j]=d.split('-').map(Number);return new Date(y,m-1,j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
+const today=()=>{const t=new Date();return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const pic=p=>p&&p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:art(p?p.art:'campagne');
+const byId=id=>S.prods.find(p=>p.id===id);
+let cat='Tout',editId=null,newImg=null;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
+
+function scene(){
+ const items=['baguette','campagne','croissant','buche','tarte','eclair'];
+ let g=`<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ea" stop-opacity=".16"/><stop offset="1" stop-color="#fff6ea" stop-opacity=".04"/></linearGradient></defs>`;
+ g+=`<rect x="0" y="40" width="1200" height="290" fill="url(#gl)"/>`;
+ for(let i=0;i<20;i++)g+=`<path d="M${i*60} 0h60v34q-30 22 -60 0z" fill="${i%2?'#c8102e':'#fff6ea'}"/>`;
+ g+=`<rect x="0" y="292" width="1200" height="38" fill="#e8b34a"/><rect x="0" y="292" width="1200" height="8" fill="#fff6ea" opacity=".5"/>`;
+ items.forEach((a,i)=>{const x=40+i*190;g+=`<g transform="translate(${x} 92) scale(.5)"><rect x="10" y="40" width="380" height="360" rx="30" fill="#00000026"/><svg x="10" y="10" width="380" height="390" viewBox="0 0 400 300">${ART[a]}</svg></g>`;
+  if(i%2===0)g+=`<path class="steam" style="animation-delay:${i*.5}s" d="M${x+100} 150q-10 -14 0 -28t0 -28" stroke="#fff6ea" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>`});
+ $('scene').innerHTML=g;
+}
+
+function render(){
+ const sh=S.shop;['tName','hName','fName2'].forEach(i=>$(i).textContent=sh.name);$('hSlogan').textContent=sh.slogan;document.title=sh.name;
+ const live=S.offers.filter(o=>!o.until||o.until>=today());
+ $('offerList').innerHTML=live.length?live.map(o=>{const p=byId(o.prod);return`<article class="offer"><div class="ph">${pic(p)}</div><div class="tx"><span class="tag ${o.type==='pre'?'pre':''}">${o.type==='pre'?'Précommande':'Promo'}</span><h3>${esc(o.title)}</h3><div><span class="price">${eur(o.price)}</span>${p&&o.type==='promo'&&!/pour|\+/.test(o.title)&&p.price>o.price?`<span class="old">${eur(p.price)}</span>`:''}</div><div class="until">${o.type==='pre'?'À réserver avant le ':"Jusqu'au "}${esc(dfr(o.until))}</div>${o.type==='pre'?`<a class="btn b1" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none" href="#precommande" data-pre="${esc(o.prod)}">Réserver</a>`:''}</div></article>`}).join(''):'<p>Pas d\'offre en ce moment, revenez bientôt.</p>';
+ $('cats').innerHTML=['Tout',...CATS].map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}" data-cat="${c}">${c}</button>`).join('');
+ const promo=new Set(live.map(o=>o.prod));
+ const ps=S.prods.filter(p=>cat==='Tout'||p.cat===cat);
+ $('prodList').innerHTML=ps.length?ps.map(p=>`<article class="prod"><div class="ph">${pic(p)}${promo.has(p.id)?'<span class="tag">Offre</span>':''}</div><div class="tx"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">${eur(p.price)}</span></div></div></article>`).join(''):'<p>Aucun produit dans ce rayon.</p>';
+ const pre=live.filter(o=>o.type==='pre').map(o=>o.prod);
+ const opts=[...S.prods].sort((a,b)=>(pre.includes(b.id))-(pre.includes(a.id)));
+ const cur=$('fProd').value;
+ $('fProd').innerHTML=opts.map(p=>{const o=live.find(x=>x.prod===p.id&&x.type==='pre');return`<option value="${esc(p.id)}">${esc(p.name)} · ${eur(o?o.price:p.price)}</option>`}).join('');
+ if(cur&&byId(cur))$('fProd').value=cur;
+ renderAdmin();
+}
+
+function renderAdmin(){
+ $('sName').value=S.shop.name;$('sSlogan').value=S.shop.slogan;
+ const po=S.prods.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+ const keep=$('oProd').value;$('oProd').innerHTML=po;if(keep&&byId(keep))$('oProd').value=keep;
+ $('pCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+ $('aProds').innerHTML=S.prods.map(p=>`<div class="item"><div class="ph">${pic(p)}</div><div><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${eur(p.price)}</small></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="mini" type="button" data-edit="${esc(p.id)}">Modifier</button><button class="mini" type="button" data-del="${esc(p.id)}">Retirer</button></div></div>`).join('')||'<p>Aucun produit.</p>';
+ $('aOffers').innerHTML=S.offers.map(o=>{const p=byId(o.prod);return`<div class="item"><div class="ph">${pic(p)}</div><div><b>${esc(o.title)}</b><small>${o.type==='pre'?'Précommande':'Promo'} · ${eur(o.price)} · jusqu'au ${esc(dfr(o.until))}</small></div><button class="mini" type="button" data-doff="${esc(o.id)}">Retirer</button></div>`}).join('')||'<p>Aucune offre en ligne.</p>';
+ $('orders').innerHTML=S.orders.length?`<table><thead><tr><th>Retrait</th><th>Client</th><th>Commande</th></tr></thead><tbody>${[...S.orders].sort((a,b)=>a.day<b.day?-1:1).map(o=>{const p=byId(o.prod);return`<tr><td>${esc(dfr(o.day))}</td><td>${esc(o.name)} · ${esc(o.tel)}</td><td>${esc(o.qty)} × ${esc(p?p.name:'Produit retiré')}</td></tr>`}).join('')}</tbody></table>`:'<p>Aucune précommande pour l\'instant.</p>';
+}
+
+function resetProdForm(){editId=null;newImg=null;$('prodForm').reset();$('pPrev').hidden=true;$('dropTxt').textContent='Touchez ici pour importer une photo';$('pfTitle').textContent='Ajouter un produit';$('pCancel').hidden=true}
+
+function shrink(file){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=640,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};im.onerror=ko;im.src=r.result};r.onerror=ko;r.readAsDataURL(file)})}
+
+$('pImg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{newImg=await shrink(f);$('pPrev').src=newImg;$('pPrev').hidden=false;$('dropTxt').textContent='Photo prête. Touchez pour en choisir une autre'}catch(err){toast("Cette image n'a pas pu être lue")}});
+$('prodForm').addEventListener('submit',e=>{e.preventDefault();const d={name:$('pName').value.trim(),price:+$('pPrice').value,cat:$('pCat').value,desc:$('pDesc').value.trim()};
+ if(editId){const p=byId(editId);Object.assign(p,d);if(newImg)p.img=newImg}else S.prods.push({id:'p'+Date.now(),art:'campagne',img:newImg,...d});
+ save();toast(editId?'Produit mis à jour':'Produit ajouté sur le site');resetProdForm();render()});
+$('pCancel').addEventListener('click',resetProdForm);
+$('shopForm').addEventListener('submit',e=>{e.preventDefault();S.shop.name=$('sName').value.trim()||S.shop.name;S.shop.slogan=$('sSlogan').value.trim();save();render();toast('Boutique enregistrée')});
+$('offForm').addEventListener('submit',e=>{e.preventDefault();S.offers.unshift({id:'o'+Date.now(),type:$('oType').value,prod:$('oProd').value,title:$('oTitle').value.trim(),price:+$('oPrice').value,until:$('oUntil').value});save();$('offForm').reset();render();toast('Offre publiée en haut du site')});
+$('admin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.edit){const p=byId(b.dataset.edit);editId=p.id;newImg=null;$('pName').value=p.name;$('pPrice').value=p.price;$('pCat').value=p.cat;$('pDesc').value=p.desc||'';$('pfTitle').textContent='Modifier : '+p.name;$('pCancel').hidden=false;if(p.img){$('pPrev').src=p.img;$('pPrev').hidden=false}else $('pPrev').hidden=true;$('dropTxt').textContent='Touchez ici pour changer la photo';$('prodForm').scrollIntoView({behavior:'smooth'})}
+ if(b.dataset.del){const p=byId(b.dataset.del);S.prods=S.prods.filter(x=>x.id!==p.id);S.offers=S.offers.filter(o=>o.prod!==p.id);save();render();toast(p.name+' retiré')}
+ if(b.dataset.doff){S.offers=S.offers.filter(o=>o.id!==b.dataset.doff);save();render();toast('Offre retirée')}});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;render()}});
+$('offerList').addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(a)$('fProd').value=a.dataset.pre});
+$('preForm').addEventListener('submit',e=>{e.preventDefault();const o={prod:$('fProd').value,qty:+$('fQty').value,day:$('fDay').value,name:$('fName').value.trim(),tel:$('fTel').value.trim()};S.orders.push(o);save();const p=byId(o.prod);
+ $('fOk').textContent=`Merci ${o.name} ! ${o.qty} × ${p.name} vous attend ${dfr(o.day)}. (Démo : la réservation apparaît dans l'Espace boulanger.)`;$('fOk').hidden=false;['fName','fTel'].forEach(i=>$(i).value='');$('fQty').value=1;renderAdmin()});
+$('openAdmin').addEventListener('click',()=>{$('admin').classList.add('on');document.body.style.overflow='hidden';$('closeAdmin').focus()});
+const close=()=>{$('admin').classList.remove('on');document.body.style.overflow=''};
+$('closeAdmin').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let armed=false;
+$('resetDemo').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Sûr ? Touchez encore';setTimeout(()=>{armed=false;e.target.textContent='Remettre la démo à zéro'},3000);return}S=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem(KEY)}catch(x){}armed=false;e.target.textContent='Remettre la démo à zéro';resetProdForm();render();toast('Démo remise à zéro')});
+$('fDay').min=today();
+scene();render();
+}
+</script>
+</body>
+</html>

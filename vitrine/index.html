@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrino, le site des commerçants</title>
+<meta name="claude:search" content="Page d'accueil d'un service par abonnement qui permet aux boulangers, artisans et petits commerces de créer leur propre site sur téléphone, avec photos, offres, précommandes et nom de domaine inclus. On y voit des exemples de sites par métier, trois formules de prix dont une à 29,99 € par mois, une foire aux questions et un formulaire de contact. Style auvent de boutique rayé rouge et blanc, avec des téléphones qui montrent les sites.">
+<meta name="description" content="Créez le site de votre commerce en 10 minutes : photos, offres, précommandes, nom de domaine inclus. Dès 29,99 € par mois, sans engagement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap">
+<style>
+/* VOICE occasion, chaleureux et direct, comme un commerçant qui parle à un autre commerçant
+   IDEA l'auvent rayé d'une boutique de quartier : votre vitrine, mais en ligne
+   PICTURE un auvent rouge et blanc sous lequel trois téléphones montrent trois sites de métiers différents
+   COLOUR blanc, encre presque noire, rouge auvent #d8352a dominant en bandes pleines, jaune soleil #ffc23d pour ce qui compte
+   TYPE Archivo Black pour les titres, Archivo pour le texte
+   LAYOUT laptop : titre et prix en haut à gauche sur une ligne avec les boutons, vitrine de téléphones pleine largeur dessous ; téléphone : titre, vitrine, boutons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151312);--ink:light-dark(#1b1716,#f4efea);--mute:light-dark(#5d5450,#bfb5ae);--red:light-dark(#d8352a,#e2463a);--red2:light-dark(#b02a21,#a8271f);--sun:#ffc23d;--panel:light-dark(#fbf4ef,#221e1c);--line:light-dark(#e8ddd6,#3a3330);--onred:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,64px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 17px/1 Archivo,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.main{background:var(--sun);border-color:var(--sun);color:#1b1716}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.tog button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:var(--onred)}
+nav .in{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font:400 24px/1 "Archivo Black",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo svg{width:30px;height:30px}
+nav a.l{text-decoration:none;font-weight:600;padding:8px 0}
+nav a.l:hover{text-decoration:underline}
+nav .btn{min-height:42px;border-color:var(--sun)}
+.hero{background:var(--red);color:var(--onred);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero p.lead{font-size:19px;max-width:34em;margin-top:18px}
+.price{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.price b{font:400 clamp(44px,6vw,72px)/1 "Archivo Black",sans-serif;white-space:nowrap}
+.price b small{font-size:.32em;font-family:Archivo,sans-serif;font-weight:600}
+.price .row{display:flex;gap:10px;flex-wrap:wrap}
+.price .btn:not(.main){border-color:#fff;color:#fff}
+.price .note{font-size:15px;opacity:.9}
+.scene{margin-top:clamp(24px,4vw,48px);position:relative}
+.scene svg{display:block;width:100%;height:auto}
+.trades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:center;font-weight:600;padding:14px 0 0}
+.how .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
+.how .grid div{border-top:4px solid var(--red);padding-top:16px}
+.how .grid p,.feat p,.tpl p,.plan li,.faq p{color:var(--mute)}
+.how .grid h3{margin-bottom:8px}
+.feat{background:var(--panel)}
+.feat .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:32px}
+.feat svg{width:44px;height:44px;margin-bottom:10px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.tpl .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .pic{height:150px;display:block}
+.card .pic svg{width:100%;height:100%;display:block}
+.card .txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .txt .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
+.tag{font-size:14px;font-weight:600;color:var(--red)}
+.prices{background:var(--red);color:var(--onred)}
+.prices .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.tog{display:inline-flex;background:var(--red2);border-radius:999px;padding:4px}
+.tog button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#fff;font:600 16px Archivo,sans-serif;cursor:pointer}
+.tog button[aria-pressed=true]{background:#fff;color:#1b1716}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;align-items:stretch}
+.plan{background:var(--bg);color:var(--ink);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.star{outline:4px solid var(--sun)}
+.plan .badge{position:absolute;top:-14px;left:24px;background:var(--sun);color:#1b1716;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px}
+.plan .amt{font:400 44px/1 "Archivo Black",sans-serif;white-space:nowrap}
+.plan .amt small{font:600 16px Archivo,sans-serif;color:var(--mute)}
+.plan .sub{font-size:15px;color:var(--mute);min-height:1.5em}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:8px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto}
+.small{font-size:15px;margin-top:20px;opacity:.92}
+.faq .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center;list-style:none;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:26px;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 14px}
+.contact{background:var(--panel)}
+.contact .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+form{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+#ok{display:none;border-radius:14px;background:var(--sun);color:#1b1716;padding:14px 16px;font-weight:600}
+#ok a{word-break:break-all}
+footer{background:#1b1716;color:#f4efea}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none}
+@media(prefers-reduced-motion:no-preference){.sway{animation:sw 3.2s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes sw{to{transform:rotate(-2deg)}}}
+@media(max-width:900px){.feat .grid,.tpl .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:minmax(0,1fr)}.plans{max-width:520px}}
+@media(max-width:760px){.hero .top,.faq .cols,.contact .cols{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.how .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.feat .grid,.tpl .grid,.two{grid-template-columns:minmax(0,1fr)}.trades{font-size:14px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Vitrino, accueil">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 11h24l-2-7H5z" fill="#fff"/><path d="M3 11c0 2.5 4 2.5 4 0c0 2.5 4 2.5 4 0c0 2.5 4 2.5 4 0c0 2.5 4 2.5 4 0c0 2.5 4 2.5 4 0c0 2.5 4 2.5 4 0" fill="#fff"/><rect x="6" y="15" width="18" height="12" rx="2" fill="none" stroke="#ffc23d" stroke-width="3"/></svg>
+      Vitrino
+    </a>
+    <a class="l" href="#comment">Comment ça marche</a>
+    <a class="l" href="#modeles">Modèles</a>
+    <a class="l" href="#tarifs">Tarifs</a>
+    <a class="l" href="#questions">Questions</a>
+    <a class="btn main" href="#contact">Créer mon site</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h1>Le site de votre commerce, prêt en 10 minutes</h1>
+        <p class="lead">Vos photos, vos offres du jour, les précommandes et les devis, sur un site qui marche parfaitement sur téléphone. Nom de domaine et hébergement inclus. Vous n'avez rien de technique à faire.</p>
+      </div>
+      <div class="price">
+        <b>29,99 € <small>par mois</small></b>
+        <div class="row">
+          <a class="btn main" href="#contact">Créer mon site</a>
+          <a class="btn" href="exemples/boulangerie.html">Voir un exemple</a>
+        </div>
+        <p class="note">Sans engagement. Résiliable en un clic.</p>
+      </div>
+    </div>
+
+    <div class="scene" aria-label="Trois exemples de sites sur téléphone : boulangerie, coiffeur, artisan">
+      <svg viewBox="0 0 1200 420" role="img" aria-hidden="true">
+        <defs>
+          <pattern id="st" width="80" height="10" patternUnits="userSpaceOnUse"><rect width="40" height="10" fill="#fff"/><rect x="40" width="40" height="10" fill="#d8352a"/></pattern>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a201d"/><stop offset="1" stop-color="#3a2c28"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <g id="phone"><rect x="-82" y="0" width="164" height="300" rx="24" fill="#1b1716"/><rect x="-74" y="10" width="148" height="280" rx="17" fill="#fff"/><rect x="-22" y="16" width="44" height="8" rx="4" fill="#1b1716"/></g>
+        </defs>
+        <rect x="40" y="80" width="1120" height="340" fill="url(#sky)"/>
+        <rect x="40" y="80" width="1120" height="340" fill="url(#glass)"/>
+        <rect x="20" y="0" width="1160" height="70" fill="url(#st)"/>
+        <rect x="20" y="0" width="1160" height="8" fill="#b02a21"/>
+        <path d="M20 70 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0" fill="#fff"/>
+        <path d="M20 70 h1160" stroke="#b02a21" stroke-width="2" opacity=".4"/>
+
+        <!-- boulangerie -->
+        <g transform="translate(250 112)">
+          <use href="#phone"/>
+          <rect x="-74" y="30" width="148" height="56" fill="#6b3a1e"/>
+          <text x="0" y="64" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#fff">Boulangerie</text>
+          <rect x="-62" y="98" width="124" height="70" rx="10" fill="#f3d9a8"/>
+          <ellipse cx="-10" cy="138" rx="38" ry="16" fill="#c98a3a"/><path d="M-36 132 l10 -6 M-18 128 l10 -6 M0 128 l10 -6 M18 132 l8 -5" stroke="#f7e2b8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="40" cy="128" r="14" fill="#d8352a"/><text x="40" y="133" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#fff">-20%</text>
+          <rect x="-62" y="180" width="80" height="10" rx="5" fill="#2b1709"/>
+          <rect x="-62" y="198" width="110" height="8" rx="4" fill="#cdbfb3"/>
+          <rect x="-62" y="236" width="124" height="34" rx="17" fill="#ffc23d"/>
+          <text x="0" y="258" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#1b1716">Précommander</text>
+        </g>
+        <!-- coiffeur -->
+        <g transform="translate(600 98)">
+          <use href="#phone"/>
+          <rect x="-74" y="30" width="148" height="56" fill="#24405e"/>
+          <text x="0" y="64" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#fff">Salon de coiffure</text>
+          <circle cx="-30" cy="132" r="30" fill="#e9c9b4"/><path d="M-60 128 q30 -48 60 0 q-8 -20 -30 -22 q-22 2 -30 22z" fill="#3b2a24"/>
+          <rect x="14" y="108" width="48" height="10" rx="5" fill="#24405e"/><rect x="14" y="126" width="40" height="8" rx="4" fill="#cdbfb3"/><rect x="14" y="142" width="44" height="8" rx="4" fill="#cdbfb3"/>
+          <g fill="#f0f3f7" stroke="#cdd6e0"><rect x="-62" y="178" width="38" height="30" rx="6"/><rect x="-19" y="178" width="38" height="30" rx="6"/><rect x="24" y="178" width="38" height="30" rx="6"/></g>
+          <text font-family="Arial" font-size="11" fill="#24405e" text-anchor="middle"><tspan x="-43" y="197">9h30</tspan><tspan x="0" y="197">11h</tspan><tspan x="43" y="197">14h</tspan></text>
+          <rect x="-62" y="236" width="124" height="34" rx="17" fill="#ffc23d"/>
+          <text x="0" y="258" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#1b1716">Réserver</text>
+        </g>
+        <!-- artisan -->
+        <g transform="translate(950 112)">
+          <use href="#phone"/>
+          <rect x="-74" y="30" width="148" height="56" fill="#2f6b3c"/>
+          <text x="0" y="64" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#fff">Plombier</text>
+          <rect x="-62" y="98" width="124" height="70" rx="10" fill="#e5efe6"/>
+          <path d="M-30 150 v-22 h26 v-10 h14 v10 h20 v14 h-20 v8z" fill="#7a8a99"/><circle cx="30" cy="148" r="6" fill="#4f9bd9"/>
+          <rect x="-62" y="180" width="90" height="10" rx="5" fill="#1b1716"/>
+          <rect x="-62" y="198" width="120" height="8" rx="4" fill="#cdbfb3"/>
+          <rect x="-62" y="236" width="124" height="34" rx="17" fill="#ffc23d"/>
+          <text x="0" y="258" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#1b1716">Demander un devis</text>
+        </g>
+        <rect x="40" y="404" width="1120" height="16" fill="#1b1716"/>
+      </svg>
+      <div class="trades" aria-hidden="true"><span>Boulangerie</span><span>Coiffeur</span><span>Artisan</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band how" id="comment">
+  <div class="in">
+    <h2>Trois étapes, et votre vitrine est ouverte</h2>
+    <div class="grid">
+      <div><h3>Choisissez votre métier</h3><p>Boulangerie, coiffure, artisan du bâtiment, restaurant… Un modèle déjà rempli s'affiche, avec les bonnes rubriques pour votre activité.</p></div>
+      <div><h3>Ajoutez vos photos et vos prix</h3><p>Depuis votre téléphone : vous prenez une photo, vous tapez le prix, c'est en ligne. Changez l'offre du jour en 30 secondes.</p></div>
+      <div><h3>Partagez votre adresse</h3><p>Votre site a son propre nom (par exemple boulangerie-martin.fr). Envoyez-le sur WhatsApp, Facebook, ou imprimez le QR code pour la caisse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band feat">
+  <div class="in">
+    <h2>Tout ce qu'il faut à un petit commerce</h2>
+    <div class="grid" id="feats"></div>
+  </div>
+</section>
+
+<section class="band tpl" id="modeles">
+  <div class="in">
+    <h2>Un modèle pour chaque métier</h2>
+    <div class="grid" id="tpls"></div>
+  </div>
+</section>
+
+<section class="band prices" id="tarifs">
+  <div class="in">
+    <div class="head">
+      <h2>Des prix clairs, sans surprise</h2>
+      <div class="tog" role="group" aria-label="Période de paiement">
+        <button type="button" id="bm" aria-pressed="true">Au mois</button>
+        <button type="button" id="by" aria-pressed="false">À l'année, 2 mois offerts</button>
+      </div>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="small">Prix TTC. Sans engagement pour le paiement au mois. Le nom de domaine reste à vous si vous partez.</p>
+  </div>
+</section>
+
+<section class="band faq" id="questions">
+  <div class="in cols">
+    <h2>Vos questions</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in cols">
+    <div>
+      <h2>Ouvrez votre vitrine en ligne</h2>
+      <p style="margin-top:16px;color:var(--mute)">Laissez-nous vos coordonnées : on vous rappelle sous 24 heures pour créer votre site avec vous, gratuitement pendant 14 jours.</p>
+      <p style="margin-top:16px;color:var(--mute)">Ou écrivez-nous directement : <b id="mail"></b></p>
+    </div>
+    <form id="f" novalidate>
+      <div class="two">
+        <label for="nom">Votre nom<input id="nom" name="nom" autocomplete="name" required></label>
+        <label for="tel">Téléphone<input id="tel" name="tel" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="two">
+        <label for="com">Nom du commerce<input id="com" name="com" required></label>
+        <label for="met">Métier<select id="met" name="met"><option>Boulangerie, pâtisserie</option><option>Coiffure, beauté</option><option>Artisan du bâtiment</option><option>Restaurant, traiteur</option><option>Autre commerce</option></select></label>
+      </div>
+      <label for="pla">Formule qui vous intéresse<select id="pla" name="pla"></select></label>
+      <label for="msg">Un message (facultatif)<textarea id="msg" name="msg"></textarea></label>
+      <button class="btn main" type="submit">Envoyer ma demande</button>
+      <div id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <b style="font-family:'Archivo Black',sans-serif;font-size:20px">Vitrino</b>
+    <span>Le site des commerçants, dès 29,99 € par mois.</span>
+    <span><a href="#tarifs">Tarifs</a> · <a href="#contact">Contact</a> · <a href="exemples/boulangerie.html">Exemple</a></span>
+  </div>
+</footer>
+
+<script>
+{
+// À MODIFIER : l'adresse mail qui reçoit les demandes
+const CONTACT_EMAIL = "contact@vitrino.fr";
+
+const ico = {
+  photo:'<rect x="4" y="11" width="36" height="26" rx="5" fill="var(--red)"/><circle cx="22" cy="24" r="8" fill="#fff"/><circle cx="22" cy="24" r="4" fill="var(--ink)"/><rect x="14" y="6" width="14" height="7" rx="2" fill="var(--red)"/>',
+  promo:'<path d="M6 22 22 6h16v16L22 38z" fill="var(--sun)"/><circle cx="31" cy="13" r="3" fill="var(--ink)"/><text x="20" y="28" font-size="11" font-weight="800" font-family="Arial" fill="var(--ink)" text-anchor="middle">%</text>',
+  cmd:'<rect x="8" y="5" width="28" height="34" rx="4" fill="var(--red)"/><path d="M14 16h16M14 23h16M14 30h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  mob:'<rect x="12" y="3" width="20" height="38" rx="5" fill="var(--ink)"/><rect x="15" y="8" width="14" height="26" rx="2" fill="var(--sun)"/>',
+  web:'<circle cx="22" cy="22" r="17" fill="none" stroke="var(--red)" stroke-width="4"/><path d="M5 22h34M22 5c-8 9-8 25 0 34M22 5c8 9 8 25 0 34" stroke="var(--red)" stroke-width="3" fill="none"/>',
+  lock:'<rect x="9" y="19" width="26" height="20" rx="4" fill="var(--ink)"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" stroke="var(--ink)" stroke-width="4" fill="none"/><circle cx="22" cy="29" r="3" fill="var(--sun)"/>',
+  map:'<path d="M22 40s-13-12-13-22a13 13 0 0 1 26 0c0 10-13 22-13 22z" fill="var(--red)"/><circle cx="22" cy="18" r="5" fill="#fff"/>',
+  help:'<path d="M6 10h32v20H20l-8 8v-8H6z" fill="var(--sun)"/><path d="M14 18h16M14 23h10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>'
+};
+const feats = [
+  ['photo','Vos photos en grand','Prenez la photo avec votre téléphone, elle est recadrée et allégée toute seule.'],
+  ['promo','Offres du jour','Une promo, un menu, un produit de saison : en ligne en quelques secondes.'],
+  ['cmd','Précommandes et devis','Vos clients réservent une bûche ou demandent un devis. Vous recevez tout par mail ou SMS.'],
+  ['mob','Parfait sur téléphone','La plupart de vos clients vous cherchent sur leur téléphone. Votre site est pensé pour eux d\'abord.'],
+  ['web','Nom de domaine inclus','Votre adresse .fr ou .com, réservée et renouvelée pour vous.'],
+  ['lock','Hébergement et sécurité','Site rapide, cadenas https, sauvegardes : on s\'occupe de tout.'],
+  ['map','Trouvé sur Google','Horaires, adresse, plan et fiche Google bien renseignés pour être vu dans le quartier.'],
+  ['help','Une vraie aide','Par téléphone ou WhatsApp, quelqu\'un vous répond et peut faire les changements pour vous.']
+];
+document.getElementById('feats').innerHTML = feats.map(([i,t,d])=>`<div><svg viewBox="0 0 44 44" aria-hidden="true">${ico[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const scene = (bg, a, b) => `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="${bg}"/><rect y="0" width="300" height="22" fill="${a}"/><g fill="#fff" opacity=".9"><rect x="0" y="0" width="25" height="22"/><rect x="50" y="0" width="25" height="22"/><rect x="100" y="0" width="25" height="22"/><rect x="150" y="0" width="25" height="22"/><rect x="200" y="0" width="25" height="22"/><rect x="250" y="0" width="25" height="22"/></g>${b}</svg>`;
+const tpls = [
+  ['Boulangerie, pâtisserie','Disponible','Produits du four, offres du jour, précommande des bûches et galettes.', scene('#f3d9a8','#6b3a1e','<ellipse cx="120" cy="100" rx="70" ry="26" fill="#c98a3a"/><path d="M75 92l16-10M105 88l16-10M135 88l16-10M160 92l12-8" stroke="#f7e2b8" stroke-width="5" stroke-linecap="round"/><circle cx="225" cy="88" r="26" fill="#d8352a"/><text x="225" y="94" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#fff">-20%</text>'), 'exemples/boulangerie.html'],
+  ['Coiffure, beauté','Bientôt','Prestations et tarifs, galerie de coupes, prise de rendez-vous.', scene('#dfe8f2','#24405e','<circle cx="110" cy="92" r="34" fill="#e9c9b4"/><path d="M74 88q36-60 72 0q-10-26-36-28q-26 2-36 28z" fill="#3b2a24"/><rect x="170" y="62" width="90" height="14" rx="7" fill="#24405e"/><rect x="170" y="86" width="70" height="10" rx="5" fill="#9fb2c6"/><rect x="170" y="104" width="80" height="10" rx="5" fill="#9fb2c6"/>'), ''],
+  ['Artisan du bâtiment','Bientôt','Réalisations avant et après, zone d\'intervention, demande de devis.', scene('#e5efe6','#2f6b3c','<path d="M70 120V70l50-30 50 30v50z" fill="#fff" stroke="#2f6b3c" stroke-width="5"/><rect x="108" y="88" width="24" height="32" fill="#2f6b3c"/><path d="M200 120v-34h34v-14h22v14h24" stroke="#7a8a99" stroke-width="10" fill="none" stroke-linecap="round"/>'), ''],
+  ['Restaurant, traiteur','Bientôt','Menu du jour, carte avec photos, commande à emporter.', scene('#fbe7d6','#a2412b','<ellipse cx="150" cy="96" rx="80" ry="34" fill="#fff" stroke="#e4cdb9" stroke-width="4"/><ellipse cx="150" cy="96" rx="52" ry="20" fill="#e2a03f"/><circle cx="132" cy="92" r="8" fill="#a2412b"/><circle cx="162" cy="98" r="7" fill="#5c8a3a"/><circle cx="150" cy="86" r="6" fill="#a2412b"/>'), '']
+];
+document.getElementById('tpls').innerHTML = tpls.map(([t,s,d,p,u])=>`<article class="card"><div class="pic">${p}</div><div class="txt"><span class="tag">${s}</span><h3>${t}</h3><p>${d}</p>${u?`<a class="btn" href="${u}">Voir la démo</a>`:''}</div></article>`).join('');
+
+const plans = [
+  {n:'Essentiel', m:29.99, who:'Pour démarrer : un commerce, un site.', star:false, f:['Site complet sur mobile et ordinateur','Nom de domaine .fr ou .com inclus','Photos, produits et offres du jour','Précommandes ou demandes de devis','Hébergement, https et sauvegardes','Aide par mail et WhatsApp']},
+  {n:'Pro', m:79, who:'Pour vendre davantage en ligne.', star:true, f:['Tout ce qu\'il y a dans Essentiel','Paiement en ligne des précommandes','Prise de rendez-vous en ligne','Adresses mail à votre nom (3)','Fiche Google et avis clients mis en avant','Aide par téléphone, changements faits pour vous']},
+  {n:'Premium', m:199, who:'Pour plusieurs boutiques ou une équipe.', star:false, f:['Tout ce qu\'il y a dans Pro','Jusqu\'à 3 boutiques ou adresses','Accès pour 5 personnes de l\'équipe','Site traduit en anglais','Photos pro : une séance offerte par an','Conseiller dédié']}
+];
+const eur = v => v.toLocaleString('fr-FR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}) + ' €';
+let yearly = false;
+const drawPlans = () => {
+  document.getElementById('plans').innerHTML = plans.map(p=>{
+    const amt = yearly ? `${eur(Math.round(p.m*10*100)/100)} <small>par an</small>` : `${eur(p.m)} <small>par mois</small>`;
+    const sub = yearly ? `soit ${eur(Math.round(p.m*10/12*100)/100)} par mois` : p.who;
+    return `<div class="plan${p.star?' star':''}">${p.star?'<span class="badge">Le plus choisi</span>':''}<h3>${p.n}</h3><div class="amt">${amt}</div><p class="sub">${sub}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.star?' main':''}" href="#contact" data-plan="${p.n}">Choisir ${p.n}</a></div>`;
+  }).join('');
+};
+const bm = document.getElementById('bm'), by = document.getElementById('by');
+const setY = y => { yearly = y; bm.setAttribute('aria-pressed', String(!y)); by.setAttribute('aria-pressed', String(y)); drawPlans(); };
+bm.addEventListener('click', ()=>setY(false));
+by.addEventListener('click', ()=>setY(true));
+drawPlans();
+
+const pla = document.getElementById('pla');
+pla.innerHTML = plans.map(p=>`<option>${p.n} (${eur(p.m)} par mois)</option>`).join('') + '<option>Je ne sais pas encore</option>';
+document.getElementById('plans').addEventListener('click', e=>{
+  const a = e.target.closest('[data-plan]'); if(!a) return;
+  const i = plans.findIndex(p=>p.n===a.dataset.plan); if(i>=0) pla.selectedIndex = i;
+});
+
+const faqs = [
+  ['Je ne suis pas doué avec l\'informatique, c\'est pour moi ?','Oui. Si vous savez envoyer une photo sur WhatsApp, vous savez mettre à jour votre site. Et si vous préférez, on fait les changements pour vous.'],
+  ['Le nom de domaine est vraiment inclus ?','Oui, une adresse .fr ou .com est réservée à votre nom et renouvelée tant que vous êtes abonné. Si vous partez, vous pouvez la récupérer.'],
+  ['Y a-t-il un engagement ?','Non pour le paiement au mois : vous arrêtez quand vous voulez. Le paiement à l\'année vous fait gagner deux mois.'],
+  ['Combien de temps pour avoir mon site ?','Le modèle de votre métier est prêt tout de suite. En général, avec vos photos et vos prix, le site est en ligne le jour même.'],
+  ['Comment mes clients passent-ils commande ?','Ils remplissent un petit formulaire de précommande ou de devis sur votre site. Vous recevez la demande par mail ou SMS et vous confirmez.'],
+  ['Et si j\'ai déjà un site ?','On peut reprendre vos textes et vos photos, et brancher votre nom de domaine actuel sur Vitrino.']
+];
+document.getElementById('faqs').innerHTML = faqs.map(([q,r],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${r}</p></details>`).join('');
+
+document.getElementById('mail').textContent = CONTACT_EMAIL;
+const f = document.getElementById('f'), ok = document.getElementById('ok');
+f.addEventListener('submit', e=>{
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const miss = ['nom','tel','com'].filter(id=>!v(id));
+  ['nom','tel','com'].forEach(id=>document.getElementById(id).style.borderColor = miss.includes(id)?'var(--red)':'');
+  ok.style.display = 'block';
+  if(miss.length){ ok.textContent = 'Il manque votre nom, votre téléphone ou le nom du commerce.'; return; }
+  const body = `Nom : ${v('nom')}\nTéléphone : ${v('tel')}\nCommerce : ${v('com')}\nMétier : ${v('met')}\nFormule : ${v('pla')}\n\n${v('msg')}`;
+  const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Nouveau site Vitrino : '+v('com'))}&body=${encodeURIComponent(body)}`;
+  ok.textContent = 'Votre messagerie va s\'ouvrir avec la demande déjà écrite : il ne reste qu\'à appuyer sur Envoyer. Sinon, écrivez à ' + CONTACT_EMAIL + '.';
+  location.href = href;
+});
+}
+</script>
+</body>
+</html>
