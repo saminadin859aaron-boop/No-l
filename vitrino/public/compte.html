@@ -28,10 +28,21 @@ legend{font-weight:700;font-size:15px;margin-bottom:6px}
     <h1 style="font-size:28px">Votre site en 2 minutes</h1>
     <label>Nom de votre commerce<input name="shopName" required maxlength="80" placeholder="Ex. Boulangerie du Fournil"></label>
     <fieldset><legend>Votre métier</legend><div class="metiers" id="metiers"></div></fieldset>
+    <fieldset><legend>Votre formule</legend><div class="metiers">
+      <label class="metier"><input type="radio" name="offer" value="essentiel" checked><span><span class="n">Essentiel · 29,99 €/mois</span><br><span class="mute" style="font-weight:400;font-size:14px">Je fais mon site moi-même</span></span></label>
+      <label class="metier"><input type="radio" name="offer" value="accompagne"><span><span class="n">Accompagné · 49,99 €/mois</span><br><span class="mute" style="font-weight:400;font-size:14px">On m’aide par téléphone et on met à jour pour moi</span></span></label>
+    </div></fieldset>
     <label>Votre e-mail<input name="email" type="email" autocomplete="email" required></label>
     <label>Choisissez un mot de passe<input name="password" type="password" autocomplete="new-password" minlength="8" required><span class="mute" style="font-weight:400;font-size:14px">8 caractères minimum</span></label>
     <button class="btn hot" type="submit">Créer mon site</button>
-    <p class="mute" style="margin:0;font-size:14px">14 jours d’essai gratuit, sans carte bancaire. Ensuite 29,99 € par mois.</p>
+    <p class="mute" style="margin:0;font-size:14px">14 jours d’essai gratuit, sans carte bancaire. Pas le temps ? <a href="/demarrer">Envoyez-nous vos photos, on crée le site pour vous.</a></p>
+    <div class="msg" role="status"></div>
+  </form>
+  <form id="invitation" class="card" hidden>
+    <h1 style="font-size:28px">Activez votre compte</h1>
+    <p id="invTxt" class="mute" style="margin:0"></p>
+    <label>Choisissez un mot de passe<input name="password" type="password" autocomplete="new-password" minlength="8" required><span class="mute" style="font-weight:400;font-size:14px">8 caractères minimum</span></label>
+    <button class="btn hot" type="submit">Activer et voir mon site</button>
     <div class="msg" role="status"></div>
   </form>
   <form id="login" class="card" hidden>
@@ -43,9 +54,22 @@ legend{font-weight:700;font-size:15px;margin-bottom:6px}
   </form>
 </main>
 <script>
+const params = new URLSearchParams(location.search);
+if (params.get('formule') === 'accompagne') document.querySelector('[name=offer][value=accompagne]').checked = true;
 const isLogin = location.pathname === '/connexion';
-document.getElementById(isLogin ? 'login' : 'signup').hidden = false;
-document.getElementById(isLogin ? 'tLogin' : 'tSignup').setAttribute('aria-current', 'page');
+const invToken = (location.pathname.match(/^\/invitation\/([\w-]+)/) || [])[1];
+if (invToken) {
+  document.querySelector('.tabs').hidden = true;
+  const f = document.getElementById('invitation'); f.hidden = false;
+  fetch('/api/invitation/' + invToken).then(r => r.json().then(j => ({ ok: r.ok, j }))).then(({ ok, j }) => {
+    const t = document.getElementById('invTxt');
+    if (ok) t.textContent = `Votre site « ${j.name} » est prêt. Choisissez un mot de passe pour ${j.email}.`;
+    else { t.textContent = j.error; f.querySelector('button').disabled = true; }
+  });
+} else {
+  document.getElementById(isLogin ? 'login' : 'signup').hidden = false;
+  document.getElementById(isLogin ? 'tLogin' : 'tSignup').setAttribute('aria-current', 'page');
+}
 
 fetch('/api/templates').then(r => r.json()).then(list => {
   const box = document.getElementById('metiers');
@@ -61,7 +85,7 @@ fetch('/api/templates').then(r => r.json()).then(list => {
   });
 });
 
-for (const id of ['signup', 'login']) {
+for (const id of ['signup', 'login', 'invitation']) {
   const f = document.getElementById(id);
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -69,7 +93,7 @@ for (const id of ['signup', 'login']) {
     const btn = f.querySelector('button');
     btn.disabled = true; msg.textContent = '';
     try {
-      const r = await fetch('/api/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+      const r = await fetch('/api/' + id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), token: invToken }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Erreur');
       location.href = '/app';

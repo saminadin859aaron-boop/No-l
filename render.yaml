@@ -1,11 +1,12 @@
 # Mise en ligne automatique sur Render (« Blueprint »).
 # Render lit ce fichier et crée le site + la base de données tout seul.
+# Coût prévu : environ 25 $/mois pour 40 clients (+ noms de domaine OVH) (voir vitrino/MISE-EN-LIGNE.md).
 services:
   - type: web
     name: vitrino
     runtime: node
     rootDir: vitrino
-    plan: free            # passer en "starter" avant d'avoir de vrais clients (le gratuit s'endort)
+    plan: starter         # 7 $/mois, ne s'endort jamais (le plan gratuit s'endort après 15 min)
     region: frankfurt
     buildCommand: npm ci
     startCommand: npm start
@@ -15,6 +16,10 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
+      - key: ADMIN_EMAILS     # votre e-mail : ce compte aura l'accès « Administration »
+        sync: false
+      - key: APP_URL          # facultatif : votre adresse principale, ex. https://vitrino.fr
+        sync: false
       - key: DATABASE_URL
         fromDatabase:
           name: vitrino-db
@@ -22,6 +27,7 @@ services:
 
 databases:
   - name: vitrino-db
-    plan: free            # la base gratuite est supprimée au bout de 30 jours : passer en "basic-256mb" avant
+    plan: basic-256mb     # 6 $/mois, sauvegardes automatiques (retour en arrière possible sur 3 jours)
+    diskSizeGB: 5         # assez pour environ 15 000 photos
     region: frankfurt
     databaseName: vitrino

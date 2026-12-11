@@ -10,6 +10,9 @@ const pool = new Pool({
   max: 5,
 });
 
+// Une connexion perdue (redémarrage de la base, réseau) ne doit pas faire tomber le serveur.
+pool.on('error', (err) => console.error('Base de données : connexion perdue', err.message));
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS merchants (
   id SERIAL PRIMARY KEY,
@@ -71,7 +74,15 @@ CREATE TABLE IF NOT EXISTS requests (
   status TEXT NOT NULL DEFAULT 'nouvelle',    -- nouvelle | traitee
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE requests ADD COLUMN IF NOT EXISTS wanted_time TEXT NOT NULL DEFAULT '';
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS custom_domain TEXT UNIQUE;
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS client_notes TEXT NOT NULL DEFAULT '';
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS contact_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE sites ADD COLUMN IF NOT EXISTS origin TEXT NOT NULL DEFAULT 'inscription'; -- inscription | formulaire | admin
+ALTER TABLE merchants ADD COLUMN IF NOT EXISTS invite_token TEXT UNIQUE;
+ALTER TABLE merchants ADD COLUMN IF NOT EXISTS offer TEXT NOT NULL DEFAULT 'essentiel'; -- essentiel | accompagne
 CREATE INDEX IF NOT EXISTS items_site ON items(site_id);
+CREATE INDEX IF NOT EXISTS images_site ON images(site_id);
 CREATE INDEX IF NOT EXISTS requests_site ON requests(site_id, created_at DESC);
 `;
 

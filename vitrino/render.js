@@ -13,6 +13,7 @@ function inkFor(hex) {
 
 const BASE_CSS = `
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 :root{color-scheme:light;--bg:#fff;--ink:#231a14;--mute:#6d6058;--soft:#f7f2ec;--line:#e9e0d6;--card:#fff;--hot:#c8102e}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
@@ -29,19 +30,20 @@ button{cursor:pointer}
 .hot{background:var(--hot);color:#fff}
 `;
 
-function renderSite(site, items, t, { appName, preview }) {
+function renderSite(site, items, t, opts) {
+  const { appName, preview } = opts;
   const brand = site.color;
   const brandInk = inkFor(brand);
   const offers = items.filter((i) => i.kind === 'offre');
   const prods = items.filter((i) => i.kind !== 'offre');
   const cats = [...new Set(prods.map((p) => p.category).filter(Boolean))];
-  const orderable = items.filter((i) => i.orderable);
+  const orderable = t.itemSelectLabel ? items.filter((i) => i.orderable) : [];
   const initials = (s) => esc(String(s).trim().slice(0, 1).toUpperCase());
   const photo = (it, cls = '') => it.image_id
     ? `<img src="/img/${it.image_id}" alt="" loading="lazy" class="${cls}">`
     : `<div class="ph-empty ${cls}" aria-hidden="true">${initials(it.title)}</div>`;
-  const priceHtml = (it) => `${it.price_cents !== null ? `<span class="price">${euro(it.price_cents)}</span>` : '<span class="price">Sur devis</span>'}${it.old_price_cents ? ` <s class="old">${euro(it.old_price_cents)}</s>` : ''}`;
-  const orderBtn = (it) => it.orderable ? `<a class="mini-btn" href="#demande" data-pick="${it.id}">${esc(t.requestWord === 'précommande' ? 'Précommander' : 'Demander')}</a>` : '';
+  const priceHtml = (it) => `${it.price_cents !== null ? `<span class="price">${euro(it.price_cents)}</span>` : (t.noPriceLabel ? `<span class="price">${esc(t.noPriceLabel)}</span>` : '')}${it.old_price_cents ? ` <s class="old">${euro(it.old_price_cents)}</s>` : ''}`;
+  const orderBtn = (it) => (it.orderable && t.itemAction) ? `<a class="mini-btn" href="#demande" data-pick="${it.id}">${esc(t.itemAction)}</a>` : '';
   const hoursHtml = esc(site.hours).replace(/\n/g, '<br>');
   const tel = site.phone.replace(/[^\d+]/g, '');
   const today = new Date().toISOString().slice(0, 10);
@@ -98,7 +100,7 @@ ${site.cover_image_id ? `<meta property="og:image" content="/img/${site.cover_im
 form.card{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:14px}
 label{display:grid;gap:4px;font-weight:700;font-size:15px}
 input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-height:46px;font-weight:400;width:100%}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .trap{position:absolute;left:-9999px}
 .msg{border-radius:12px;padding:14px;font-weight:700}
 .msg.ok{background:#e5f6e8;color:#14532d}.msg.err{background:#fde8ea;color:#8a1020}
@@ -145,17 +147,18 @@ ${prods.length ? `<section class="band" id="produits"><div class="wrap">
 <section class="band req" id="demande"><div class="wrap">
   <div><h2>${esc(t.requestTitle)}</h2><p>${esc(t.requestIntro)}</p>${tel ? `<p>Ou appelez-nous : <a href="tel:${esc(tel)}"><b>${esc(site.phone)}</b></a></p>` : ''}</div>
   <form class="card" id="reqForm" novalidate>
-    ${orderable.length ? `<label>${t.showQuantity ? 'Ce que vous voulez' : 'Votre besoin'}<select name="item_id"><option value="">${t.showQuantity ? 'Choisir…' : 'Autre / je précise ci-dessous'}</option>${orderable.map((i) => `<option value="${i.id}">${esc(i.title)}${i.price_cents !== null ? ` · ${euro(i.price_cents)}` : ''}</option>`).join('')}</select></label>` : ''}
+    ${orderable.length ? `<label>${esc(t.itemSelectLabel)}<select name="item_id"><option value="">${t.quantityLabel ? 'Choisir…' : 'Autre / je précise ci-dessous'}</option>${orderable.map((i) => `<option value="${i.id}">${esc(i.title)}${i.price_cents !== null ? ` · ${euro(i.price_cents)}` : ''}</option>`).join('')}</select></label>` : ''}
     <div class="two">
-      ${t.showQuantity ? '<label>Quantité<input name="quantity" type="number" min="1" max="999" value="1" inputmode="numeric"></label>' : ''}
+      ${t.quantityLabel ? `<label>${esc(t.quantityLabel)}<input name="quantity" type="number" min="1" max="999" value="${t.showTime ? 2 : 1}" inputmode="numeric"></label>` : ''}
       <label>${esc(t.dateLabel)}<input name="wanted_date" type="date" min="${today}"></label>
+      ${t.showTime ? '<label>Heure<input name="wanted_time" type="time" step="900"></label>' : ''}
     </div>
     <div class="two">
       <label>Votre nom<input name="name" autocomplete="name" required></label>
       <label>Téléphone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
     </div>
     <label>E-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
-    <label>Message${t.showQuantity ? ' (facultatif)' : ''}<textarea name="message" rows="3" placeholder="${t.showQuantity ? 'Une précision, une inscription sur le gâteau…' : 'Décrivez le travail, l’adresse du chantier…'}"></textarea></label>
+    <label>Message<textarea name="message" rows="3" placeholder="${esc(t.messagePlaceholder)}"></textarea></label>
     <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn hot" type="submit">${esc(t.requestButton)}</button>
     <div id="reqMsg" role="status"></div>
@@ -166,7 +169,7 @@ ${prods.length ? `<section class="band" id="produits"><div class="wrap">
   ${site.address ? `<div><h3>Adresse</h3><p>${esc(site.address)}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}" target="_blank" rel="noopener">Voir le plan</a></p></div>` : ''}
   ${site.phone ? `<div><h3>Téléphone</h3><p><a href="tel:${esc(tel)}">${esc(site.phone)}</a></p></div>` : ''}
 </div></section>
-<footer>Site créé avec <a href="/">${esc(appName)}</a></footer>
+<footer>Site créé avec <a href="${esc(opts.appUrl || '/')}">${esc(appName)}</a></footer>
 ${tel ? `<a class="btn hot call" href="tel:${esc(tel)}">Appeler</a>` : ''}
 <script>
 (function(){
@@ -186,10 +189,10 @@ ${tel ? `<a class="btn hot call" href="tel:${esc(tel)}">Appeler</a>` : ''}
     if(!d.name.trim()){msg.className='msg err';msg.textContent='Indiquez votre nom.';return}
     if(!d.phone.trim()&&!d.email.trim()){msg.className='msg err';msg.textContent='Laissez un téléphone ou un e-mail pour qu’on vous réponde.';return}
     var b=f.querySelector('button[type=submit]');b.disabled=true;
-    fetch(location.pathname.replace(/\\/$/,'')+'/demande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    fetch(${JSON.stringify(opts.formAction)},{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
       .then(function(x){
-        if(x.ok){f.reset();msg.className='msg ok';msg.textContent='Merci ! Votre ${esc(t.requestWord)} est bien envoyée. Nous vous recontactons vite.'}
+        if(x.ok){f.reset();msg.className='msg ok';msg.textContent='Merci ! Votre demande est bien envoyée. Nous vous recontactons vite.'}
         else{msg.className='msg err';msg.textContent=x.j.error||'Envoi impossible.'}
       }).catch(function(){msg.className='msg err';msg.textContent='Pas de connexion, réessayez.'})
       .finally(function(){b.disabled=false});

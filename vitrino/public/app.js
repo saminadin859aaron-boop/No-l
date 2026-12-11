@@ -27,28 +27,13 @@ function el(tag, attrs = {}, ...kids) {
   for (const k of kids.flat()) if (k != null && k !== false) e.append(k);
   return e;
 }
-const siteUrl = () => `${location.origin}/s/${S.site.slug}`;
+const siteUrl = () => S.publicUrl;
 
-// Réduit une photo dans le navigateur avant l'envoi (plus rapide en 4G, moins lourd).
-function shrink(file, max = 1400) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(img.src);
-      resolve(c.toDataURL('image/jpeg', 0.82));
-    };
-    img.onerror = () => reject(new Error('Cette image ne peut pas être lue.'));
-    img.src = URL.createObjectURL(file);
-  });
-}
 async function uploadPhoto(file) {
   toast('Envoi de la photo…');
-  const data = await shrink(file);
+  const data = await shrinkPhoto(file);
   const { id } = await api('/images', 'POST', { data });
+  S.images.unshift(id);
   return id;
 }
 
@@ -80,8 +65,10 @@ function renderRequests() {
     const tel = (r.phone || '').replace(/[^\d+]/g, '');
     box.append(el('article', { class: 'req' + (r.status === 'traitee' ? ' done' : '') },
       el('div', { class: 'who' }, el('b', {}, r.customer_name), el('small', { class: 'mute' }, 'reçue le ' + new Date(r.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }))),
-      el('div', { class: 'what' }, r.item_title ? `${r.quantity > 1 ? r.quantity + ' × ' : ''}${r.item_title}` : 'Demande libre'),
-      date ? el('div', {}, `${S.template.dateLabel} : ${date}`) : null,
+      el('div', { class: 'what' }, S.template.key === 'restaurant'
+        ? `Table pour ${r.quantity} personne${r.quantity > 1 ? 's' : ''}`
+        : (r.item_title ? `${r.quantity > 1 ? r.quantity + ' × ' : ''}${r.item_title}` : 'Demande libre')),
+      date ? el('div', {}, `${S.template.dateLabel.replace(/ \(facultatif\)/, '')} : ${date}${r.wanted_time ? ' à ' + r.wanted_time.replace(':', ' h ') : ''}`) : null,
       r.message ? el('div', {}, '« ' + r.message + ' »') : null,
       el('div', { class: 'acts' },
         tel ? el('a', { class: 'btn small hot', href: 'tel:' + tel }, '📞 ' + r.phone) : null,
@@ -125,7 +112,14 @@ function setItemImage(id) {
   itemImageId = id;
   $('itemImg').hidden = !id; $('itemTxt').hidden = !!id; $('itemImgRemove').hidden = !id;
   if (id) $('itemImg').src = '/img/' + id;
+  $('pickToggle').hidden = !S.images.length;
+  $('picker').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.id) === id)));
 }
+function drawPicker() {
+  $('picker').replaceChildren(...S.images.map((id) => el('button', { type: 'button', 'data-id': id, 'aria-pressed': String(id === itemImageId), 'aria-label': 'Choisir cette photo', onclick: () => setItemImage(id) },
+    el('img', { src: '/img/' + id, alt: '', loading: 'lazy' }))));
+}
+$('pickToggle').addEventListener('click', () => { drawPicker(); $('picker').hidden = !$('picker').hidden; });
 function openItem(it) {
   editing = it || null;
   form.reset();
@@ -141,7 +135,9 @@ function openItem(it) {
   form.ends_on.value = it?.ends_on ? String(it.ends_on).slice(0, 10) : '';
   form.orderable.checked = it ? it.orderable : true;
   form.visible.checked = it ? it.visible : true;
+  $('picker').hidden = true;
   setItemImage(it?.image_id || null);
+  form.orderable.closest('label').hidden = !S.template.itemAction;
   syncKind();
   $('itemDlg').showModal();
 }
@@ -198,10 +194,16 @@ function renderSite() {
   for (const k of ['name', 'tagline', 'phone', 'address', 'hours', 'slug']) sf[k].value = s[k] || '';
   $('slugPrefix').textContent = location.host + '/s/';
   $('siteUrl').textContent = siteUrl().replace(/^https?:\/\//, '');
-  $('viewSite').href = siteUrl();
+  $('viewSite').href = s.custom_domain ? siteUrl() : `/s/${s.slug}`;
   color = s.color; renderSwatches();
   setCover(s.cover_image_id);
   sf.template.value = s.template;
+  $('notesBox').hidden = !s.client_notes; $('notes').textContent = s.client_notes || '';
+  $('domainRead').textContent = s.custom_domain
+    ? `Votre site est aussi visible sur ${s.custom_domain}`
+    : 'Vous voulez votre propre adresse (ex. mon-commerce.fr) ? Appelez-nous, on s’en occupe.';
+  $('domainEdit').hidden = !S.user.isAdmin;
+  sf.custom_domain.value = s.custom_domain || '';
 }
 $('coverDrop').addEventListener('click', () => $('coverFile').click());
 $('coverRemove').addEventListener('click', () => setCover(null));
@@ -214,10 +216,12 @@ sf.slug.addEventListener('input', () => { sf.slug.value = sf.slug.value.toLowerC
 sf.addEventListener('submit', async (e) => {
   e.preventDefault();
   const body = { published: sf.published.checked, color, cover_image_id: coverId, template: sf.template.value };
+  if (S.user.isAdmin) body.custom_domain = sf.custom_domain.value;
   for (const k of ['name', 'tagline', 'phone', 'address', 'hours', 'slug']) body[k] = sf[k].value;
   try {
     const tplChanged = body.template !== S.site.template;
-    S.site = await api('/site', 'PUT', body);
+    const saved = await api('/site', 'PUT', body);
+    S.publicUrl = saved.publicUrl; S.site = saved;
     if (tplChanged) await load(); else renderSite();
     toast('Site enregistré');
   } catch (err) { toast(err.message); }
@@ -228,10 +232,14 @@ function renderAccount() {
   $('accEmail').textContent = S.account.email;
   const end = new Date(S.account.trial_ends_at);
   const days = Math.max(0, Math.ceil((end - Date.now()) / 864e5));
+  const offer = S.offers[S.account.offer] || S.offers.essentiel;
   $('accPlan').textContent = S.account.plan === 'actif'
-    ? `Abonnement actif · ${S.price}`
-    : `Essai gratuit : encore ${days} jour${days > 1 ? 's' : ''} (jusqu’au ${end.toLocaleDateString('fr-FR')}). Ensuite ${S.price}.`;
+    ? `Formule ${offer.label} · ${offer.price}`
+    : `Formule ${offer.label}. Essai gratuit : encore ${days} jour${days > 1 ? 's' : ''} (jusqu’au ${end.toLocaleDateString('fr-FR')}). Ensuite ${offer.price}.`;
+  $('adminLink').hidden = !S.user.isAdmin;
+  $('adminBar').hidden = !S.user.actingAs; $('adminName').textContent = S.site.name;
 }
+$('backAdmin').addEventListener('click', async () => { await api('/admin/stop', 'POST', {}); location.href = '/admin'; });
 $('logout').addEventListener('click', async () => { await api('/logout', 'POST', {}); location.href = '/'; });
 
 $('share').addEventListener('click', async () => {
@@ -248,7 +256,7 @@ async function load() {
     list.forEach((t) => tplSel.append(el('option', { value: t.key }, `${t.emoji} ${t.label}`)));
   }
   $('kindProd').textContent = S.template.itemWord === 'prestation' ? 'Prestation' : 'Produit';
-  $('orderableTxt').textContent = S.template.requestWord === 'précommande' ? 'Les clients peuvent le précommander' : 'Proposé dans le formulaire de demande';
+  $('orderableTxt').textContent = `Bouton « ${S.template.itemAction || 'Demander'} » sur le site`;
   renderRequests(); renderItems(); renderSite(); renderAccount();
 }
 load().then(() => show(location.hash.slice(1))).catch((e) => toast(e.message));

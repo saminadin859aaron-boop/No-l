@@ -51,3 +51,13 @@ dialog::backdrop{background:#0006}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.adminbar{background:#ffd34d;color:#3a2a00;padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.notes{margin-bottom:14px;background:#fff8e1}
+.notes pre{white-space:pre-wrap;font:inherit;margin:8px 0 0}
+.domain{display:grid;gap:6px}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;max-height:260px;overflow:auto}
+.picker button{padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;background:none}
+.picker button[aria-pressed=true]{border-color:var(--hot)}
+.picker img{width:100%;aspect-ratio:1;object-fit:cover;display:block}

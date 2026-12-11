@@ -25,7 +25,11 @@
 .metiers{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .metiers span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
 .price{background:var(--soft)}
-.price .card{max-width:520px;margin:20px auto 0;text-align:center}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:860px;margin:22px auto 0}
+.plans .card{text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
+.plans .card ul{flex:1}
+.plans .best{border:3px solid var(--hot)}
+.ribbon{position:absolute;top:-14px;background:var(--hot);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
 .price .big{font:700 48px Georgia,serif;color:var(--brand)}
 .price ul{text-align:left;padding-left:1.2em;line-height:1.9}
 footer{padding:20px;text-align:center;color:var(--mute);font-size:14px}
@@ -42,8 +46,9 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:14px}
   <div class="wrap">
     <div>
       <h1>Le site de votre commerce, fait par vous, depuis votre téléphone.</h1>
-      <p>Vos photos, vos offres du moment, et vos clients qui précommandent ou demandent un devis en ligne. Sans agence, sans compétence technique.</p>
+      <p>Vos photos, vos offres du moment, et vos clients qui précommandent, prennent rendez-vous ou demandent un devis en ligne. Sans agence, sans compétence technique.</p>
       <a class="btn hot" href="/inscription">Essayer gratuitement 14 jours</a>
+      <p style="font-size:16px;margin-top:14px">Pas le temps ? <a href="/demarrer" style="font-weight:700">Envoyez-nous vos photos, on le fait pour vous.</a></p>
     </div>
     <div class="phone" aria-hidden="true"><div class="screen">
       <div class="b">Boulangerie du Fournil</div>
@@ -61,22 +66,38 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:14px}
       <div class="card"><b>2</b><h3>Ajoutez vos photos et vos prix</h3><p class="mute">Prenez une photo avec votre téléphone, elle est envoyée et réduite toute seule.</p></div>
       <div class="card"><b>3</b><h3>Recevez les demandes</h3><p class="mute">Précommandes, devis, rendez-vous : tout arrive dans votre espace, avec le téléphone du client.</p></div>
     </div>
-    <div class="metiers"><span>🥖 Boulangeries et pâtisseries</span><span>🛠️ Artisans, bricolage, dépannage</span><span>✨ D’autres métiers bientôt</span></div>
+    <div class="metiers"><span>🥖 Boulangeries</span><span>💇 Coiffeurs et barbiers</span><span>🍽️ Restaurants</span><span>🌳 Paysagistes et élagueurs</span><span>🛠️ Artisans et dépannage</span></div>
   </div>
 </section>
 <section class="band price">
   <div class="wrap">
-    <h2 style="text-align:center">Un seul prix, tout compris</h2>
-    <div class="card">
-      <div class="big">29,99 €</div><div class="mute">par mois, sans engagement</div>
-      <ul>
-        <li>Votre site pensé pour le téléphone</li>
-        <li>Photos, produits et promotions illimités</li>
-        <li>Précommandes et demandes de devis en ligne</li>
-        <li>Votre adresse web (nom de domaine inclus bientôt)</li>
-      </ul>
-      <a class="btn hot" href="/inscription">Commencer l’essai gratuit</a>
+    <h2 style="text-align:center">Deux formules, sans engagement</h2>
+    <div class="plans">
+      <div class="card">
+        <h3>Essentiel</h3>
+        <div class="big">29,99 €</div><div class="mute">par mois</div>
+        <ul>
+          <li>Vous créez et modifiez votre site depuis votre téléphone</li>
+          <li>Photos, produits et promotions illimités</li>
+          <li>Précommandes, rendez-vous, réservations ou devis en ligne</li>
+          <li>Votre nom de domaine inclus (ex. mon-commerce.fr)</li>
+        </ul>
+        <a class="btn hot" href="/inscription">Commencer l’essai gratuit</a>
+      </div>
+      <div class="card best">
+        <span class="ribbon">Le plus simple</span>
+        <h3>Accompagné</h3>
+        <div class="big">49,99 €</div><div class="mute">par mois</div>
+        <ul>
+          <li>Tout l’Essentiel</li>
+          <li>On crée votre site pour vous à partir de vos photos</li>
+          <li>Un conseiller joignable par téléphone aux heures d’ouverture</li>
+          <li>On met à jour vos offres et vos prix quand vous nous le demandez</li>
+        </ul>
+        <a class="btn hot" href="/demarrer">Envoyer mes photos</a>
+      </div>
     </div>
+    <p class="mute" style="text-align:center">14 jours d’essai gratuit, sans carte bancaire.</p>
   </div>
 </section>
 <footer>Vitrino · fait en France pour les petits commerces</footer>
