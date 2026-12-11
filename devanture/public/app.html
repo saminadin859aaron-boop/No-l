@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon espace · Devanture</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">Devanture</span>
+  <a class="btn light small" id="viewSite" target="_blank" rel="noopener">Voir mon site</a>
+</header>
+<div class="linkbar">
+  <span>Votre adresse : <b id="siteUrl"></b></span>
+  <button class="btn small ghost" id="share" type="button">Partager le lien</button>
+</div>
+<main id="main">
+  <section id="v-demandes" class="view">
+    <h1>Demandes reçues</h1>
+    <p class="mute" id="reqHint"></p>
+    <div id="reqList" class="list"></div>
+  </section>
+
+  <section id="v-produits" class="view" hidden>
+    <div class="head"><h1 id="itemsTitle">Produits et offres</h1><button class="btn hot small" id="addItem" type="button">+ Ajouter</button></div>
+    <h2>Offres et promotions</h2>
+    <div id="offerList" class="list"></div>
+    <h2 id="prodTitle">Produits</h2>
+    <div id="prodList" class="list"></div>
+  </section>
+
+  <section id="v-site" class="view" hidden>
+    <h1>Mon site</h1>
+    <form id="siteForm" class="card form">
+      <label class="switch"><input type="checkbox" name="published"> <span>Site visible par les clients</span></label>
+      <label>Nom du commerce<input name="name" maxlength="80" required></label>
+      <label>Phrase d’accueil<textarea name="tagline" rows="2" maxlength="300"></textarea></label>
+      <div class="photo-field">
+        <span class="lab">Grande photo d’accueil</span>
+        <div class="drop" id="coverDrop"><img id="coverImg" alt="" hidden><span id="coverTxt">Toucher pour ajouter une photo</span></div>
+        <input type="file" accept="image/*" id="coverFile" hidden>
+        <button type="button" class="btn small ghost" id="coverRemove" hidden>Retirer la photo</button>
+      </div>
+      <label>Téléphone<input name="phone" type="tel" maxlength="40"></label>
+      <label>Adresse<input name="address" maxlength="200"></label>
+      <label>Horaires (une ligne par jour ou groupe de jours)<textarea name="hours" rows="4" maxlength="500"></textarea></label>
+      <fieldset><legend>Couleur principale</legend><div class="swatches" id="swatches"></div></fieldset>
+      <label>Adresse du site<span class="slug"><span class="mute" id="slugPrefix"></span><input name="slug" maxlength="40" pattern="[a-z0-9\-]+"></span></label>
+      <label>Métier<select name="template" id="tplSelect"></select></label>
+      <button class="btn hot" type="submit">Enregistrer</button>
+    </form>
+  </section>
+
+  <section id="v-compte" class="view" hidden>
+    <h1>Mon compte</h1>
+    <div class="card form">
+      <p><b id="accEmail"></b></p>
+      <p id="accPlan"></p>
+      <p class="mute">Le paiement en ligne de l’abonnement arrive bientôt. Pendant l’essai, tout est gratuit.</p>
+      <button class="btn ghost" id="logout" type="button">Me déconnecter</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Menu">
+  <button data-view="demandes" aria-current="page"><span>📥</span>Demandes<i id="badge" hidden></i></button>
+  <button data-view="produits"><span>🧺</span>Produits</button>
+  <button data-view="site"><span>🏪</span>Mon site</button>
+  <button data-view="compte"><span>👤</span>Compte</button>
+</nav>
+
+<dialog id="itemDlg">
+  <form id="itemForm" class="form" method="dialog">
+    <h2 id="dlgTitle">Ajouter</h2>
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="kind" value="produit" checked><span id="kindProd">Produit</span></label>
+      <label><input type="radio" name="kind" value="offre"><span>Offre / promo</span></label>
+    </div>
+    <div class="photo-field">
+      <div class="drop" id="itemDrop"><img id="itemImg" alt="" hidden><span id="itemTxt">📷 Toucher pour prendre ou choisir une photo</span></div>
+      <input type="file" accept="image/*" id="itemFile" hidden>
+      <button type="button" class="btn small ghost" id="itemImgRemove" hidden>Retirer la photo</button>
+    </div>
+    <label>Nom<input name="title" maxlength="120" required></label>
+    <label>Description<textarea name="description" rows="2" maxlength="600"></textarea></label>
+    <label>Catégorie<input name="category" list="cats" maxlength="40"><datalist id="cats"></datalist></label>
+    <div class="two">
+      <label>Prix (€)<input name="price" inputmode="decimal" placeholder="Vide = sur devis"></label>
+      <label class="offer-only">Prix avant promo (€)<input name="old_price" inputmode="decimal"></label>
+    </div>
+    <label class="offer-only">Visible jusqu’au (facultatif)<input name="ends_on" type="date"></label>
+    <label class="switch"><input type="checkbox" name="orderable" checked> <span id="orderableTxt">Les clients peuvent le précommander</span></label>
+    <label class="switch"><input type="checkbox" name="visible" checked> <span>Affiché sur le site</span></label>
+    <div class="msg" role="status"></div>
+    <div class="actions">
+      <button class="btn ghost danger" type="button" id="delItem">Supprimer</button>
+      <button class="btn ghost" type="button" id="cancelItem">Annuler</button>
+      <button class="btn hot" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>

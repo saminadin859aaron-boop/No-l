@@ -1,0 +1,27 @@
+# Mise en ligne automatique sur Render (« Blueprint »).
+# Render lit ce fichier et crée le site + la base de données tout seul.
+services:
+  - type: web
+    name: devanture
+    runtime: node
+    rootDir: devanture
+    plan: free            # passer en "starter" avant d'avoir de vrais clients (le gratuit s'endort)
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: devanture-db
+          property: connectionString
+
+databases:
+  - name: devanture-db
+    plan: free            # la base gratuite est supprimée au bout de 30 jours : passer en "basic-256mb" avant
+    region: frankfurt
+    databaseName: devanture
