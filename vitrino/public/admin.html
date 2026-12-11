@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration · Vitrino</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+main{max-width:900px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:18px}
+h1{font-size:30px}
+.box{display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.linkbox{background:var(--soft);border-radius:12px;padding:12px;word-break:break-all;font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.filters button[aria-pressed=true]{background:var(--brand);color:var(--brandInk);border-color:var(--brand)}
+.site{display:grid;gap:8px}
+.site h3{font-size:20px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.badge.hot{background:var(--hot);color:#fff}
+.badge.ok{background:#e5f6e8;color:#14532d}
+.badge.warn{background:#fff3c4;color:#5c4400}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.dom{display:flex;gap:8px;flex-wrap:wrap}
+.dom input{flex:1;min-width:180px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><span class="logo">Vitrino · Admin</span><a class="btn light small" href="/app">Mon espace</a></header>
+<main>
+  <section class="card box">
+    <h2 style="font-size:22px">Lien « on crée votre site pour vous »</h2>
+    <p class="mute" style="margin:0">Envoyez ce lien à un commerçant (SMS, Messenger…). Il remplit ses infos et envoie ses photos, son dossier apparaît ci-dessous.</p>
+    <div class="linkbox" id="onbLink"></div>
+    <div class="row"><button class="btn hot small" id="shareOnb" type="button">Partager le lien</button></div>
+  </section>
+
+  <section class="card box">
+    <h2 style="font-size:22px">Créer un site pour un client</h2>
+    <form id="create" class="grid2">
+      <label>Nom du commerce<input name="shopName" required maxlength="80"></label>
+      <label>E-mail du client<input name="email" type="email" required></label>
+      <label>Métier<select name="template" id="tpl"></select></label>
+      <label>Formule<select name="offer"><option value="accompagne">Accompagné</option><option value="essentiel">Essentiel</option></select></label>
+      <div class="row" style="grid-column:1/-1"><button class="btn hot" type="submit">Créer le site</button></div>
+    </form>
+  </section>
+
+  <section class="box">
+    <div class="row" style="justify-content:space-between"><h1>Clients <span id="count" class="mute"></span></h1></div>
+    <div class="filters" id="filters">
+      <button type="button" data-f="" aria-pressed="true">Tous</button>
+      <button type="button" data-f="todo" aria-pressed="false">À préparer</button>
+      <button type="button" data-f="invite" aria-pressed="false">Compte pas activé</button>
+      <button type="button" data-f="live" aria-pressed="false">En ligne</button>
+    </div>
+    <div id="list" class="box"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrino · Le site de votre commerce, fait par vous</title>
+<meta name="description" content="Créez seul le site de votre boulangerie ou de votre activité d'artisan : photos, offres, précommandes et demandes de devis. Depuis votre téléphone, en 10 minutes.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.hero{background:var(--brand);color:var(--brandInk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,60px)}
+.hero p{font-size:19px;opacity:.92;margin:16px 0 24px;max-width:30em}
+.phone{justify-self:center;width:min(280px,100%);aspect-ratio:9/17;border-radius:34px;background:#1b1209;padding:10px;box-shadow:0 20px 50px #0005}
+.screen{height:100%;border-radius:26px;background:#fff;color:var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.screen .b{background:#8a4a1f;color:#fff;padding:14px;font:700 16px Georgia,serif}
+.screen .o{margin:10px;padding:10px;border-radius:12px;background:#f7efe5;font-size:13px}
+.screen .o b{display:block;font-size:14px}
+.screen .t{display:inline-block;background:var(--hot);color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800;margin-bottom:4px}
+.screen .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 10px}
+.screen .g div{aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,#e8b34a,#b8661f)}
+.screen .c{margin:auto 10px 12px;background:var(--hot);color:#fff;border-radius:99px;padding:10px;text-align:center;font-weight:700;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:22px}
+.steps .card b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brandInk);margin-bottom:8px}
+.metiers{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.metiers span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.price{background:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:860px;margin:22px auto 0}
+.plans .card{text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
+.plans .card ul{flex:1}
+.plans .best{border:3px solid var(--hot)}
+.ribbon{position:absolute;top:-14px;background:var(--hot);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+.price .big{font:700 48px Georgia,serif;color:var(--brand)}
+.price ul{text-align:left;padding-left:1.2em;line-height:1.9}
+footer{padding:20px;text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.top .ghost{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Vitrino</a>
+  <a class="btn ghost small" href="/connexion">Se connecter</a>
+  <a class="btn light small" href="/inscription">Créer mon site</a>
+</header>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Le site de votre commerce, fait par vous, depuis votre téléphone.</h1>
+      <p>Vos photos, vos offres du moment, et vos clients qui précommandent, prennent rendez-vous ou demandent un devis en ligne. Sans agence, sans compétence technique.</p>
+      <a class="btn hot" href="/inscription">Essayer gratuitement 14 jours</a>
+      <p style="font-size:16px;margin-top:14px">Pas le temps ? <a href="/demarrer" style="font-weight:700">Envoyez-nous vos photos, on le fait pour vous.</a></p>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="screen">
+      <div class="b">Boulangerie du Fournil</div>
+      <div class="o"><span class="t">−25 %</span><b>Bûche de Noël 6 parts</b>À réserver avant le 22 décembre</div>
+      <div class="g"><div></div><div></div><div></div><div></div></div>
+      <div class="c">Précommander</div>
+    </div></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>En ligne en trois étapes</h2>
+    <div class="steps">
+      <div class="card"><b>1</b><h3>Choisissez votre métier</h3><p class="mute">Le site arrive déjà rempli avec des exemples adaptés : il ne reste qu’à les remplacer.</p></div>
+      <div class="card"><b>2</b><h3>Ajoutez vos photos et vos prix</h3><p class="mute">Prenez une photo avec votre téléphone, elle est envoyée et réduite toute seule.</p></div>
+      <div class="card"><b>3</b><h3>Recevez les demandes</h3><p class="mute">Précommandes, devis, rendez-vous : tout arrive dans votre espace, avec le téléphone du client.</p></div>
+    </div>
+    <div class="metiers"><span>🥖 Boulangeries</span><span>💇 Coiffeurs et barbiers</span><span>🍽️ Restaurants</span><span>🌳 Paysagistes et élagueurs</span><span>🛠️ Artisans et dépannage</span></div>
+  </div>
+</section>
+<section class="band price">
+  <div class="wrap">
+    <h2 style="text-align:center">Deux formules, sans engagement</h2>
+    <div class="plans">
+      <div class="card">
+        <h3>Essentiel</h3>
+        <div class="big">29,99 €</div><div class="mute">par mois</div>
+        <ul>
+          <li>Vous créez et modifiez votre site depuis votre téléphone</li>
+          <li>Photos, produits et promotions illimités</li>
+          <li>Précommandes, rendez-vous, réservations ou devis en ligne</li>
+          <li>Votre nom de domaine inclus (ex. mon-commerce.fr)</li>
+        </ul>
+        <a class="btn hot" href="/inscription">Commencer l’essai gratuit</a>
+      </div>
+      <div class="card best">
+        <span class="ribbon">Le plus simple</span>
+        <h3>Accompagné</h3>
+        <div class="big">49,99 €</div><div class="mute">par mois</div>
+        <ul>
+          <li>Tout l’Essentiel</li>
+          <li>On crée votre site pour vous à partir de vos photos</li>
+          <li>Un conseiller joignable par téléphone aux heures d’ouverture</li>
+          <li>On met à jour vos offres et vos prix quand vous nous le demandez</li>
+        </ul>
+        <a class="btn hot" href="/demarrer">Envoyer mes photos</a>
+      </div>
+    </div>
+    <p class="mute" style="text-align:center">14 jours d’essai gratuit, sans carte bancaire.</p>
+  </div>
+</section>
+<footer>Vitrino · fait en France pour les petits commerces</footer>
+</body>
+</html>
